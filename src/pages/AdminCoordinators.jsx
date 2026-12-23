@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useEvents } from "../context/EventContext";
-import { useCoordinatorProfiles } from "../context/CoordinatorProfileContext";
+import { useCoordinatorProfiles } from "../context/useCoordinatorProfiles";
 import {
   Users,
   Search,
@@ -31,6 +31,8 @@ export default function AdminCoordinators() {
   const [coordinatorDraft, setCoordinatorDraft] = useState({ name: "", employeeId: "", email: "", phone: "", department: "", designation: "", profileImage: "", status: "Active" });
   const [formError, setFormError] = useState("");
   const [coordinatorNotice, setCoordinatorNotice] = useState("");
+  const [newCoordinatorCredentials, setNewCoordinatorCredentials] = useState(null);
+  const [credentialCopied, setCredentialCopied] = useState(false);
 
   const coordinatorData = useMemo(() => {
     return coordinators.map((coordinator) => {
@@ -73,12 +75,18 @@ export default function AdminCoordinators() {
     setCoordinatorDraft(coordinator ? { name: "", ...coordinator } : { name: "", employeeId: "", email: "", phone: "", department: "", designation: "", profileImage: "", status: "Active" });
   };
 
-  const saveCoordinator = (event) => {
+  const saveCoordinator = async (event) => {
     event.preventDefault();
     const cleaned = { ...coordinatorDraft, name: coordinatorDraft.name.trim(), employeeId: coordinatorDraft.employeeId.trim(), email: coordinatorDraft.email.trim().toLowerCase(), phone: coordinatorDraft.phone.trim(), department: coordinatorDraft.department.trim(), designation: coordinatorDraft.designation.trim() };
     if (!cleaned.name || !cleaned.employeeId || !cleaned.email || !cleaned.department || !cleaned.designation) { setFormError("Complete all required fields before saving."); return; }
-    const result = coordinatorForm ? updateCoordinator(coordinatorForm.id, cleaned) : createCoordinator(cleaned);
-    if (!result) { setFormError("Could not save. Check that the email is unique and browser storage is available."); return; }
+    let result;
+    try {
+      result = coordinatorForm ? updateCoordinator(coordinatorForm.id, cleaned) : await createCoordinator(cleaned);
+    } catch {
+      setFormError("Could not reach Supabase to create this coordinator. Check the project connection and Edge Function deployment, then try again.");
+      return;
+    }
+    if (coordinatorForm ? !result : !result?.ok) { setFormError(result?.message || "Could not save coordinator details. Check the email and employee ID, then try again."); return; }
     if (coordinatorForm && coordinatorForm.status !== "Inactive" && cleaned.status === "Inactive") events.forEach((event) => {
       if (event.date >= new Date().toISOString().slice(0, 10) && !["Cancelled", "Archived", "Completed"].includes(event.status) && (event.leadCoordinator === coordinatorForm.id || event.coCoordinators?.includes(coordinatorForm.id))) {
         assignCoordinators(event.id, event.leadCoordinator === coordinatorForm.id ? "" : event.leadCoordinator, (event.coCoordinators || []).filter((id) => id !== coordinatorForm.id));
@@ -86,7 +94,9 @@ export default function AdminCoordinators() {
     });
     setCoordinatorModalOpen(false);
     setCoordinatorForm(null);
-    setCoordinatorNotice(coordinatorForm ? "Coordinator details updated." : "Coordinator account created and available for assignment.");
+    setNewCoordinatorCredentials(coordinatorForm ? null : { email: cleaned.email, password: result.temporaryPassword });
+    setCredentialCopied(false);
+    setCoordinatorNotice(coordinatorForm ? "Coordinator details updated." : `Account created for ${cleaned.email}. Give them the temporary password directly; it will not be emailed.`);
   };
 
   const toggleCoordinatorStatus = (coordinator) => {
@@ -193,6 +203,11 @@ export default function AdminCoordinators() {
           <button className="ac-primary-btn" onClick={() => openCoordinatorForm()}><Plus size={17} /> Add Coordinator</button>
         </header>
         {coordinatorNotice && <p className="ac-notice" role="status">{coordinatorNotice}</p>}
+        {newCoordinatorCredentials && <section className="ac-credentials" aria-label="New coordinator temporary credentials">
+          <div><strong>Temporary password for {newCoordinatorCredentials.email}</strong><p>Share this directly with the coordinator. It is shown once and is not saved in the coordinator record. They must change it at first sign-in.</p></div>
+          <code>{newCoordinatorCredentials.password}</code>
+          <div className="ac-credential-actions"><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(newCoordinatorCredentials.password); setCredentialCopied(true); } catch { setCredentialCopied(false); } }}>{credentialCopied ? "Copied" : "Copy password"}</button><button type="button" onClick={() => setNewCoordinatorCredentials(null)}>Dismiss</button></div>
+        </section>}
 
         <section className="ac-stats">
           <div>
@@ -359,7 +374,7 @@ export default function AdminCoordinators() {
       {coordinatorModalOpen && (
         <div className="ac-modal-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCoordinatorModalOpen(false); }}>
           <form className="ac-modal ac-coordinator-form" onSubmit={saveCoordinator}>
-            <div className="ac-modal-header"><div><h2>{coordinatorForm ? "Edit Coordinator" : "Add Coordinator"}</h2><p>Manage coordinator profile and account status.</p></div><button type="button" onClick={() => setCoordinatorModalOpen(false)} aria-label="Close"><X /></button></div>
+            <div className="ac-modal-header"><div><h2>{coordinatorForm ? "Edit Coordinator" : "Add Coordinator"}</h2><p>{coordinatorForm ? "Manage coordinator profile and account status." : "Creates a login using this email as the username. No email is sent."}</p></div><button type="button" onClick={() => setCoordinatorModalOpen(false)} aria-label="Close"><X /></button></div>
             <div className="ac-form-grid">{[["name", "Full Name", "text"], ["employeeId", "Employee ID", "text"], ["email", "Email Address", "email"], ["phone", "Phone Number", "tel"], ["department", "Department", "text"], ["designation", "Designation", "text"], ["profileImage", "Profile Image URL (optional)", "url"]].map(([key, label, type]) => <label key={key}>{label}<input type={type} value={coordinatorDraft[key] || ""} required={key !== "phone" && key !== "profileImage"} onChange={(event) => setCoordinatorDraft((draft) => ({ ...draft, [key]: event.target.value }))} /></label>)}{!coordinatorForm && <label>Account Status<select value={coordinatorDraft.status || "Active"} onChange={(event) => setCoordinatorDraft((draft) => ({ ...draft, status: event.target.value }))}><option>Active</option><option>Inactive</option></select></label>}</div>
             {formError && <p className="ac-form-error" role="alert">{formError}</p>}
             <div className="ac-modal-footer"><button type="button" className="ac-secondary-btn" onClick={() => setCoordinatorModalOpen(false)}>Cancel</button><button className="ac-primary-btn" type="submit">{coordinatorForm ? "Save Changes" : "Create Account"}</button></div>

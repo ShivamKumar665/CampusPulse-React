@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import {
   Activity,
   Eye,
@@ -14,24 +14,27 @@ import './Login.css';
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const { user, login, homeForRole } = useAuth();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const { user, loading, authError, login, homeForRole } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const email = e.currentTarget.email.value;
-    const account = login(email);
-    if (!account) {
-      alert('This account is not available or is inactive. Contact an administrator.');
-      return;
-    }
+    setError('');
+    setSubmitting(true);
+    const form = new FormData(e.currentTarget);
+    const result = await login(form.get('email'), form.get('password'));
+    setSubmitting(false);
+    if (!result.ok) { setError(result.message); return; }
     const destination = location.state?.from?.pathname;
-    navigate(destination?.startsWith(homeForRole('admin')) || destination?.startsWith(homeForRole('coordinator')) || destination?.startsWith(homeForRole('student'))
-      ? destination : homeForRole(account.role), { replace: true });
+    navigate(result.user.mustChangePassword ? '/account/password' : destination?.startsWith(homeForRole('admin')) || destination?.startsWith(homeForRole('coordinator')) || destination?.startsWith(homeForRole('student'))
+      ? destination : homeForRole(result.user.role), { replace: true });
   };
 
-  if (user) return <Navigate to={homeForRole(user.role)} replace />;
+  if (loading) return null;
+  if (user) return <Navigate to={user.mustChangePassword ? '/account/password' : homeForRole(user.role)} replace />;
 
   return (
     <div className="login-page">
@@ -94,13 +97,14 @@ function Login() {
 
             <div className="password-label-row">
               <label htmlFor="password">Password</label>
-              <span title="Password recovery is unavailable">Password recovery unavailable</span>
+              <Link to="/forgot-password">Forgot password?</Link>
             </div>
 
             <div className="login-input-wrapper">
               <Lock size={19} />
               <input
                 id="password"
+                name="password"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your password"
                 required
@@ -121,9 +125,11 @@ function Login() {
               <span>Remember me</span>
             </label>
 
-            <button type="submit" className="login-submit">
-              Login to your account
-              <ArrowRight size={19} />
+            {(error || authError) && <p className="login-auth-error" role="alert">{error || authError}</p>}
+
+            <button type="submit" className="login-submit" disabled={submitting}>
+              {submitting ? 'Signing in…' : 'Login to your account'}
+              {!submitting && <ArrowRight size={19} />}
             </button>
 
           </form>

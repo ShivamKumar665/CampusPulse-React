@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { CalendarDays, Users, UserCheck, TrendingUp, Download, BarChart3 } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
-import { useRegistrations } from "../context/RegistrationContext";
+import { useAuth } from "../context/useAuth";
+import { useRegistrations } from "../context/useRegistrations";
 import { toCsv } from "../utils/csv";
 import "./CoordinatorAnalytics.css";
 

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { BadgeCheck, CircleAlert } from "lucide-react";
-import { useCertificates } from "../context/CertificateContext";
+import { useCertificates } from "../context/useCertificates";
 import "./CertificateVerification.css";
 
 export default function CertificateVerification() {

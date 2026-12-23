@@ -1,12 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CertificateContext } from "./CertificateContextValue";
 import { useEvents } from "./EventContext";
-import { useRegistrations } from "./RegistrationContext";
-import { useAuth } from "./AuthContext";
+import { useRegistrations } from "./useRegistrations";
+import { useAuth } from "./useAuth";
 import { useAdminSettings } from "./AdminSettingsContext";
 import { readStoredValue, writeStoredValue } from "../services/appDataService";
 import { sampleCertificates } from "../data/demoData";
 
-const CertificateContext = createContext(null);
 const CERTIFICATES_KEY = "campuspulse_certificates";
 const validCertificateList = (value) => Array.isArray(value) && value.every((item) => item && typeof item === "object" && item.id && item.studentId && item.eventId && typeof item.issueDate === "string");
 
@@ -54,10 +54,3 @@ export function CertificateProvider({ children }) {
   return <CertificateContext.Provider value={{ issuedCertificates, issueCertificates }}>{children}</CertificateContext.Provider>;
 }
 
-// Context hooks are intentionally exported beside their provider.
-// eslint-disable-next-line react-refresh/only-export-components
-export function useCertificates() {
-  const context = useContext(CertificateContext);
-  if (!context) throw new Error("useCertificates must be used inside CertificateProvider");
-  return context;
-}

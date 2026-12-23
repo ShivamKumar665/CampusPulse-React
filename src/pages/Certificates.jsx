@@ -9,8 +9,8 @@ import {
   FileBadge,
 } from 'lucide-react';
 import './Certificates.css';
-import { useCertificates } from '../context/CertificateContext';
-import { useAuth } from '../context/AuthContext';
+import { useCertificates } from '../context/useCertificates';
+import { useAuth } from '../context/useAuth';
 import { useEvents } from '../context/EventContext';
 
 function Certificates() {

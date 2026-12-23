@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { Award, Users, CheckCircle, FileText } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
-import { useRegistrations } from "../context/RegistrationContext";
+import { useAuth } from "../context/useAuth";
+import { useRegistrations } from "../context/useRegistrations";
 import { useAdminSettings } from "../context/AdminSettingsContext";
-import { useCertificates } from "../context/CertificateContext";
+import { useCertificates } from "../context/useCertificates";
 import { jsPDF } from "jspdf";
 import "./CoordinatorCertificates.css";
 

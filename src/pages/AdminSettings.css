@@ -137,6 +137,13 @@
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
 }
 
+.settings-recovery-form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.settings-recovery-note { margin: 16px 0 0; max-width: 900px; color: #64748b; font-size: 13px; line-height: 1.55; }
+.settings-recovery-error { margin: 12px 0 0; color: #b91c1c; font-size: 13px; }
+.settings-recovery-credential { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding: 14px; border-radius: 10px; background: #f0fbf8; border: 1px solid #b7e5dc; color: #174e49; }
+.settings-recovery-credential code { padding: 8px 10px; border-radius: 7px; background: white; overflow-wrap: anywhere; }
+.settings-recovery-credential .settings-reset-btn { padding: 8px 11px; }
+
 .settings-toggle-list {
   display: flex;
   flex-direction: column;
@@ -193,4 +200,7 @@
   .settings-header {
     align-items: flex-start;
   }
+
+  .settings-recovery-form { align-items: stretch; flex-direction: column; }
+  .settings-recovery-form .settings-field { max-width: none; width: 100%; }
 }

@@ -1,8 +1,8 @@
 
 import { useEvents } from "../context/EventContext";
-import { useRegistrations } from "../context/RegistrationContext";
-import { useCertificates } from "../context/CertificateContext";
-import { useCoordinatorProfiles } from "../context/CoordinatorProfileContext";
+import { useRegistrations } from "../context/useRegistrations";
+import { useCertificates } from "../context/useCertificates";
+import { useCoordinatorProfiles } from "../context/useCoordinatorProfiles";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   CalendarDays,

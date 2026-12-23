@@ -43,6 +43,8 @@
 .portal-nav { display: grid; gap: 6px; margin-top: 22px; }
 .portal-nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; color: #d1e5df; font-size: 14px; transition: background .15s ease; }
 .portal-nav a:hover, .portal-nav a.active { background: #ffffff1c; color: white; }
+.portal-password-link { display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 12px;border-radius:8px;color:#d1e5df;font-size:14px; }
+.portal-password-link:hover,.portal-password-link.active { background:#ffffff1c;color:white; }
 .portal-sidebar-footer { display: grid; gap: 3px; margin-top: auto; padding: 20px 10px 4px; color: #b9d4ce; font-size: 12px; }
 .portal-sidebar-footer strong { color: white; }
 .portal-sidebar-footer button { display: flex; align-items: center; gap: 10px; border: 0; padding: 0; background: transparent; color: inherit; text-align: left; }
@@ -89,10 +91,12 @@
   .portal-sidebar-footer { padding: 0; }
   .portal-sidebar-footer strong, .portal-sidebar-footer span { display: none; }
   .portal-sidebar-footer button { justify-content: center; margin-top: auto; padding: 12px 4px; }
-  .portal-nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .portal-nav a span, .portal-password-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .portal-nav { width: 100%; }
   .portal-nav a { justify-content: center; padding: 12px 4px; }
   .portal-nav a svg { flex: none; }
+  .portal-password-link { justify-content:center;padding:12px 4px; }
+  .portal-password-link svg { flex:none; }
 
   /* Keep the admin and coordinator icon rails unchanged. The student portal
      uses a drawer so its page content can use the full tablet/mobile width. */
@@ -112,6 +116,8 @@
   .student-portal .portal-user div { display: grid; min-width: 0; }
   .student-portal .portal-nav { width: 100%; }
   .student-portal .portal-nav a { justify-content: flex-start; padding: 11px 12px; }
+  .student-portal .portal-password-link { justify-content:flex-start;padding:11px 12px; }
+  .student-portal .portal-password-link span { position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal; }
   .student-portal .portal-nav a span {
     position: static; width: auto; height: auto; overflow: visible;
     clip-path: none; white-space: normal;

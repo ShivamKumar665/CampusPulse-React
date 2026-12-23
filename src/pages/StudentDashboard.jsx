@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { CalendarDays, BookmarkCheck, ClipboardCheck, Award, Bell, ArrowRight, MapPin, Trophy, Clock } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useEvents } from '../context/EventContext';
-import { useRegistrations } from '../context/RegistrationContext';
-import { useCertificates } from '../context/CertificateContext';
+import { useRegistrations } from '../context/useRegistrations';
+import { useCertificates } from '../context/useCertificates';
 import AddToCalendarActions from '../components/AddToCalendarActions';
 import UpcomingEventsCalendar from '../components/UpcomingEventsCalendar';
 import { categoryClass } from '../utils/eventCategories';

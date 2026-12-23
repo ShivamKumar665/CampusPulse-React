@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useEvents } from "../context/EventContext";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useVenues } from "../context/VenueContext";
-import { useRegistrations } from "../context/RegistrationContext";
+import { useRegistrations } from "../context/useRegistrations";
 import technicalImage from "../assets/events/technical.jpg";
 import {
   CalendarDays,

@@ -1,7 +1,8 @@
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { readStoredValue, writeStoredValue } from "../services/appDataService";
-import { useCoordinatorProfiles } from "./CoordinatorProfileContext";
+import { useCoordinatorProfiles } from "./useCoordinatorProfiles";
+import { useAuth } from "./useAuth";
 import { sampleEvents } from "../data/sampleEvents";
 const EventContext = createContext(null);
 
@@ -19,7 +20,9 @@ const validEvents = (value) => Array.isArray(value) && value.every((event) =>
 );
 
 export function EventProvider({ children }) {
-  const { coordinatorProfiles: coordinators } = useCoordinatorProfiles();
+  const { coordinatorProfiles: coordinators, linkLocalCoordinatorForSignedInUser } = useCoordinatorProfiles();
+  const { user } = useAuth();
+  const coordinatorLinkAttempt = useRef("");
   const [events, setEvents] = useState(() => {
     const saved = readStoredValue(EVENTS_STORAGE_KEY, null, validEvents);
     if (!saved) return initialEvents;
@@ -83,6 +86,26 @@ export function EventProvider({ children }) {
       ),
     });
   };
+
+  useEffect(() => {
+    if (user?.role !== "coordinator" || !user.email) return;
+    const localProfile = coordinators.find((item) => item.email.toLowerCase() === user.email.toLowerCase());
+    if (!localProfile || localProfile.id === user.id) return;
+    const attemptKey = `${user.id}:${localProfile.id}`;
+    if (coordinatorLinkAttempt.current === attemptKey) return;
+    coordinatorLinkAttempt.current = attemptKey;
+
+    linkLocalCoordinatorForSignedInUser((oldId, newId) => {
+      const next = events.map((event) => ({
+        ...event,
+        leadCoordinator: event.leadCoordinator === oldId ? newId : event.leadCoordinator,
+        coCoordinators: (event.coCoordinators || []).map((id) => id === oldId ? newId : id),
+      }));
+      if (!writeStoredValue(EVENTS_STORAGE_KEY, next)) return false;
+      setEvents(next);
+      return true;
+    });
+  }, [user?.id, user?.email, user?.role, coordinators, events, linkLocalCoordinatorForSignedInUser]);
 
   return (
     <EventContext.Provider

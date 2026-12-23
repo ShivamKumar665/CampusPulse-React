@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Search, Download, Users, CheckCircle, XCircle } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
-import { useRegistrations } from "../context/RegistrationContext";
+import { useAuth } from "../context/useAuth";
+import { useRegistrations } from "../context/useRegistrations";
 import { toCsv } from "../utils/csv";
 import "./CoordinatorRegistrations.css";
 

@@ -307,3 +307,8 @@
   .login-heading h2 { font-size: 24px; }
   .password-label-row { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
+.login-auth-error { margin:0;padding:10px 12px;border:1px solid #fecaca;border-radius:8px;background:#fef2f2;color:#b91c1c;font-size:13px;line-height:1.45;overflow-wrap:anywhere; }
+.login-auth-success { margin:0;padding:10px 12px;border:1px solid #99f6e4;border-radius:8px;background:#f0fdfa;color:#0f766e;font-size:13px;line-height:1.45;overflow-wrap:anywhere; }
+.login-submit:disabled { opacity:.7;cursor:wait; }
+.recovery-link-button { display:flex;align-items:center;justify-content:center;gap:10px;text-align:center; }
+.recovery-return-button { width:100%;min-height:44px;border:1px solid #d6e2df;border-radius:8px;background:white;color:#0f766e;font-weight:650;cursor:pointer; }

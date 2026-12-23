@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, Users, ClipboardList, QrCode, Award, ChartNoAxesColumn, Bell, MapPin, ArrowRight, CircleCheck, Zap } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
-import { useCoordinatorProfiles } from "../context/CoordinatorProfileContext";
-import { useRegistrations } from "../context/RegistrationContext";
+import { useAuth } from "../context/useAuth";
+import { useCoordinatorProfiles } from "../context/useCoordinatorProfiles";
+import { useRegistrations } from "../context/useRegistrations";
 import "./CoordinatorDashboard.css";
 
 function StatCard({ icon: Icon, title, value, subtitle }) {

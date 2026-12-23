@@ -1,7 +1,7 @@
 import { CalendarDays, MapPin, CheckCircle, XCircle, QrCode, ClipboardCheck } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useEvents } from '../context/EventContext';
-import { useRegistrations } from '../context/RegistrationContext';
+import { useRegistrations } from '../context/useRegistrations';
 import './MyAttendance.css';
 
 export default function MyAttendance() {

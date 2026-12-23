@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, MapPin, Clock, Users, Eye } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import "./CoordinatorEvents.css";
 import { categoryClass } from "../utils/eventCategories";
 

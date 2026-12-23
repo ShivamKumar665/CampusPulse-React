@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useAuth } from "./AuthContext";
+import { useEffect, useRef, useState } from "react";
+import { RegistrationContext } from "./RegistrationContextValue";
+import { useAuth } from "./useAuth";
 import { useAdminSettings } from "./AdminSettingsContext";
 import { useEvents } from "./EventContext";
 import { readStoredValue, writeStoredValue } from "../services/appDataService";
 import { sampleRegistrations, sampleAttendance } from "../data/demoData";
 
-const RegistrationContext = createContext(null);
 const REGISTRATIONS_KEY = "campuspulse_registrations";
 const ATTENDANCE_KEY = "campuspulse_attendance";
 const CAMPUSCRED_AWARDS_KEY = "campuspulse_campuscred_awards";
@@ -155,10 +155,3 @@ export function RegistrationProvider({ children }) {
   return <RegistrationContext.Provider value={{ registrations, attendanceRecords, campusCredAwards, registerEvent, cancelRegistration, markAttendance, finalizeEventAttendance }}>{children}</RegistrationContext.Provider>;
 }
 
-// Context hooks are intentionally exported beside their provider.
-// eslint-disable-next-line react-refresh/only-export-components
-export function useRegistrations() {
-  const context = useContext(RegistrationContext);
-  if (!context) throw new Error("useRegistrations must be used inside RegistrationProvider");
-  return context;
-}

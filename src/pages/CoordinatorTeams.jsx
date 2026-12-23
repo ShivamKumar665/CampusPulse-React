@@ -1,8 +1,8 @@
 
 import { Users, Crown, UserRound, CalendarDays } from "lucide-react";
 import { useEvents } from "../context/EventContext";
-import { useAuth } from "../context/AuthContext";
-import { useCoordinatorProfiles } from "../context/CoordinatorProfileContext";
+import { useAuth } from "../context/useAuth";
+import { useCoordinatorProfiles } from "../context/useCoordinatorProfiles";
 import "./CoordinatorTeams.css";
 
 function CoordinatorTeams() {

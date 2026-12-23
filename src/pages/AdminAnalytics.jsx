@@ -2,8 +2,8 @@
 import { useMemo } from "react";
 import { useEvents } from "../context/EventContext";
 import { useVenues } from "../context/VenueContext";
-import { useRegistrations } from "../context/RegistrationContext";
-import { useCoordinatorProfiles } from "../context/CoordinatorProfileContext";
+import { useRegistrations } from "../context/useRegistrations";
+import { useCoordinatorProfiles } from "../context/useCoordinatorProfiles";
 import { toCsv } from "../utils/csv";
 import {
   BarChart3,

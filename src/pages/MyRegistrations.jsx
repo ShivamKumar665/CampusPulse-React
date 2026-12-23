@@ -8,8 +8,8 @@ import {
   XCircle,
   Ticket
 } from 'lucide-react';
-import { useRegistrations } from '../context/RegistrationContext';
-import { useAuth } from '../context/AuthContext';
+import { useRegistrations } from '../context/useRegistrations';
+import { useAuth } from '../context/useAuth';
 import { useEvents } from '../context/EventContext';
 import { useAdminSettings } from '../context/AdminSettingsContext';
 import './MyRegistrations.css';

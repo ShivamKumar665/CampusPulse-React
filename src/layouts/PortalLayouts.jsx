@@ -3,10 +3,10 @@ import { useState } from "react";
 import {
   Activity, Home, CalendarDays, BookmarkCheck, ClipboardCheck, Trophy,
   FileText, User, LayoutDashboard, Users, QrCode, Award,
-  ChartNoAxesColumn, MapPin, Layers, Settings, LogOut, Menu, X,
+  ChartNoAxesColumn, MapPin, Layers, Settings, LogOut, Menu, X, KeyRound,
 } from "lucide-react";
 import "./PortalLayouts.css";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 const studentLinks = [
   ["Dashboard", Home, "/student", true],
@@ -57,6 +57,7 @@ function PortalFrame({ type, children, links }) {
       {type === "student" && <div className="portal-user"><b>{user?.name?.charAt(0) || "S"}</b><div><strong>{user?.name}</strong><small>{user?.program || "Student"}</small><small>{user?.semester || "Student"}</small></div></div>}
       {type === "coordinator" && <p className="portal-caption">COORDINATOR PORTAL</p>}
       <SidebarLinks links={links} className="portal-nav" onNavigate={type === "student" ? closeStudentMenu : undefined} />
+      <NavLink className="portal-password-link" to="/account/password" onClick={type === "student" ? closeStudentMenu : undefined}><KeyRound size={18}/><span>Change password</span></NavLink>
       <div className="portal-sidebar-footer">{type === "admin" && <><strong>KIET</strong><span>Campus Event Management</span></>}<button type="button" aria-label="Log out" title="Log out" onClick={logout}><LogOut size={20}/><span>Log out</span></button></div>
     </aside>
     {type === "student" && studentMenuOpen && <button className="portal-mobile-backdrop" type="button" aria-label="Close student navigation" onClick={closeStudentMenu} />}

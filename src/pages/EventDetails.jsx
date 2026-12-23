@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Clock, MapPin, Users, User, CheckCircle, Award } from 'lucide-react';
 import { useEvents } from '../context/EventContext';
-import { useRegistrations } from '../context/RegistrationContext';
-import { useAuth } from '../context/AuthContext';
+import { useRegistrations } from '../context/useRegistrations';
+import { useAuth } from '../context/useAuth';
 import './EventDetails.css';
 import AddToCalendarActions from '../components/AddToCalendarActions';
 import { categoryClass } from '../utils/eventCategories';

@@ -18,7 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import './StudentProfile.css';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 function StudentProfile() {
   const { user: profile, updateStudentProfile } = useAuth();
@@ -50,18 +50,20 @@ function StudentProfile() {
     }
   };
 
-  const savePhoto = () => {
-    if (!updateStudentProfile({ profileImage: photoPreview })) {
-      setPhotoError('Photo could not be saved. Try a smaller image or check available browser storage.');
+  const savePhoto = async () => {
+    const result = await updateStudentProfile({ profileImage: photoPreview });
+    if (!result.ok) {
+      setPhotoError(result.message || 'Photo could not be saved. Try a smaller image or check available browser storage.');
       return;
     }
     setPhotoPreview('');
     setStatusMessage('Profile photo updated.');
   };
 
-  const removePhoto = () => {
-    if (!updateStudentProfile({ profileImage: '' })) {
-      setPhotoError('Photo could not be removed from browser storage.');
+  const removePhoto = async () => {
+    const result = await updateStudentProfile({ profileImage: '' });
+    if (!result.ok) {
+      setPhotoError(result.message || 'Photo could not be removed from browser storage.');
       return;
     }
     setPhotoPreview('');
@@ -82,7 +84,7 @@ function StudentProfile() {
     }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!formData.name?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email || "") || (formData.phone && !/^[+\d() .-]{7,20}$/.test(formData.phone))) {
       window.alert('Enter a name, valid email, and a valid phone number.');
       return;
@@ -92,12 +94,13 @@ function StudentProfile() {
       window.alert('Complete all required academic details before saving.');
       return;
     }
-    if (!updateStudentProfile({ ...formData, profileImage: profile.profileImage || '' })) {
-      window.alert('Profile could not be saved. Check that the roll number and email are unique and browser storage is available.');
+    const result = await updateStudentProfile({ ...formData, profileImage: profile.profileImage || '' });
+    if (!result.ok) {
+      window.alert(result.message || 'Profile could not be saved. Check your profile details and try again.');
       return;
     }
     setEditing(false);
-    setStatusMessage("Your profile has been updated.");
+    setStatusMessage(result.message || "Your profile has been updated.");
   };
 
   const handleCancel = () => {

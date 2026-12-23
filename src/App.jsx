@@ -32,6 +32,7 @@ import AdminAnalytics from "./pages/AdminAnalytics";
 import AdminSettings from "./pages/AdminSettings";
 import { AdminLayout, CoordinatorLayout, StudentLayout } from "./layouts/PortalLayouts";
 import { AuthProvider, RequireRole } from "./context/AuthContext";
+import { ForgotPassword, ChangePassword } from "./pages/PasswordRecovery";
 import { AdminSettingsProvider } from "./context/AdminSettingsContext";
 import { CoordinatorProfileProvider } from "./context/CoordinatorProfileContext";
 
@@ -49,6 +50,8 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/account/password" element={<ChangePassword />} />
         <Route path="/verify/:certificateId" element={<CertificateVerification />} />
         <Route path="/student" element={<RequireRole role="student"><StudentLayout /></RequireRole>}>
           <Route index element={<StudentDashboard />} />
